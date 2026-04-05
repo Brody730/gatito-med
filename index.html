@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algo hice para ti 🐱</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --coral: #E8724A;
+    --coral-light: #FDE8DF;
+    --sage: #7BA48A;
+    --cream: #FBF8F4;
+    --warm-gray: #6B5E58;
+    --text: #2C2420;
+  }
+
+  body {
+    background: var(--cream);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+  }
+
+  /* Fondo con partículas sutiles */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 20% 20%, rgba(232,114,74,0.06) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(123,164,138,0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .container {
+    max-width: 480px;
+    width: 100%;
+    padding: 48px 24px 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* ── SECCIÓN 1: INTRIGA ── */
+  .intro {
+    text-align: center;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(44,36,32,0.08);
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--coral);
+    background: var(--coral-light);
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+
+  .intro h1 {
+    font-family: 'Lora', serif;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  .intro h1 em {
+    font-style: italic;
+    color: var(--coral);
+  }
+
+  .intro p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--warm-gray);
+    font-weight: 300;
+  }
+
+  /* ── SECCIÓN 2: REVELACIÓN ── */
+  .reveal {
+    text-align: center;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+    width: 100%;
+  }
+
+  .cat-icon {
+    font-size: 72px;
+    display: block;
+    margin-bottom: 24px;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .app-name {
+    font-family: 'Lora', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .app-subtitle {
+    font-size: 14px;
+    color: var(--warm-gray);
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+
+  /* Card de la app */
+  .app-card {
+    background: white;
+    border: 1px solid rgba(44,36,32,0.08);
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 32px;
+    text-align: left;
+  }
+
+  .feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(44,36,32,0.05);
+  }
+  .feature:last-child { border-bottom: none; }
+
+  .feature-icon {
+    font-size: 20px;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .feature-text strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .feature-text span {
+    font-size: 13px;
+    color: var(--warm-gray);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* ── BOTÓN DE DESCARGA ── */
+  .download-section {
+    width: 100%;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.7s forwards;
+  }
+
+  .download-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 18px 24px;
+    background: var(--coral);
+    color: white;
+    border-radius: 16px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(232,114,74,0.3);
+    margin-bottom: 12px;
+  }
+
+  .download-btn:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 10px rgba(232,114,74,0.2);
+  }
+
+  .download-hint {
+    font-size: 12px;
+    color: var(--warm-gray);
+    text-align: center;
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 48px;
+  }
+
+  .download-hint strong {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* ── FIRMA ── */
+  .signature {
+    text-align: center;
+    border-top: 1px solid rgba(44,36,32,0.08);
+    padding-top: 40px;
+    width: 100%;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1s forwards;
+  }
+
+  .signature p {
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--warm-gray);
+    line-height: 1.9;
+    margin-bottom: 16px;
+  }
+
+  .signature .from {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-style: normal;
+    font-size: 13px;
+    color: var(--warm-gray);
+    font-weight: 300;
+  }
+
+  .signature .from strong {
+    font-weight: 600;
+    color: var(--coral);
+  }
+
+  .hearts {
+    font-size: 18px;
+    margin-top: 24px;
+    display: block;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  /* ── INSTRUCCIONES ── */
+  .instructions {
+    background: rgba(123,164,138,0.08);
+    border: 1px solid rgba(123,164,138,0.2);
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 24px;
+    width: 100%;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.9s forwards;
+  }
+
+  .instructions h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sage);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+
+  .step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    width: 20px;
+    height: 20px;
+    background: var(--sage);
+    color: white;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .step p {
+    font-size: 13px;
+    color: var(--warm-gray);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  .step p strong { font-weight: 600; color: var(--text); }
+
+  /* ── ANIMACIONES ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-8px); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.1); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- INTRIGA -->
+  <div class="intro">
+    <span class="tag">Solo para ti, Kat 🐾</span>
+    <h1>Hice algo.<br>Para ti.<br><em>Desde cero.</em></h1>
+    <p>
+      No es un regalo que se compra.<br>
+      Tampoco es algo que se descarga de una tienda.<br>
+      Es algo que construí pensando en ti,<br>línea por línea, noche a noche.
+    </p>
+  </div>
+
+  <!-- REVELACIÓN -->
+  <div class="reveal">
+    <span class="cat-icon">🐱</span>
+    <p class="app-name">Gatito Med</p>
+    <p class="app-subtitle">Tu app de recordatorios — hecha por Jozz, solo para ti</p>
+
+    <div class="app-card">
+      <div class="feature">
+        <span class="feature-icon">💊</span>
+        <div class="feature-text">
+          <strong>Tus medicamentos ya están adentro</strong>
+          <span>Cloranfenicol, Hialuronato, Bocetix y Dualgos — con los horarios exactos de tu receta.</span>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🔔</span>
+        <div class="feature-text">
+          <strong>Te avisa a tiempo, siempre</strong>
+          <span>Notificaciones reales aunque el teléfono esté en reposo. Ya no vas a olvidar ninguna gota.</span>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">👁️</span>
+        <div class="feature-text">
+          <strong>Sabe que es el ojo derecho</strong>
+          <span>Cada recordatorio te dice exactamente qué aplicar y dónde.</span>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">📊</span>
+        <div class="feature-text">
+          <strong>Ve tu progreso día a día</strong>
+          <span>Historial, estadísticas y racha de adherencia para que cuides tu ojo de verdad.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESCARGA -->
+    <div class="download-section">
+      <a class="download-btn" href="app-arm64-v8a-release.apk" download="GatitoMed.apk">
+        ⬇️ &nbsp; Descargar Gatito Med
+      </a>
+      <p class="download-hint">
+        Solo para Android · <strong>24 MB</strong><br>
+        Hecha con Flutter · Open source · Sin anuncios · Solo tuya
+      </p>
+    </div>
+
+    <!-- INSTRUCCIONES -->
+    <div class="instructions">
+      <h3>Cómo instalarla</h3>
+      <div class="step">
+        <span class="step-num">1</span>
+        <p>Toca el botón de arriba y descarga el archivo <strong>GatitoMed.apk</strong></p>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <p>Abre el archivo desde tus notificaciones o desde <strong>Archivos → Descargas</strong></p>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <p>Si Samsung te pregunta si confías en la fuente — toca <strong>"Instalar de todas formas"</strong></p>
+      </div>
+      <div class="step">
+        <span class="step-num">4</span>
+        <p>Busca <strong>Gatito Med</strong> 🐱 en tus apps y ábrela</p>
+      </div>
+      <div class="step">
+        <span class="step-num">5</span>
+        <p>Acepta los permisos de notificaciones — son necesarios para que te lleguen los avisos</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIRMA -->
+  <div class="signature">
+    <p>
+      "Eres diseñadora.<br>
+      Sabes lo que vale hacer algo<br>
+      con tus propias manos.<br>
+      Esto lo hice con las mías."
+    </p>
+    <p class="from">Con mucho amor,<br><strong>Jozz 🧡</strong></p>
+    <span class="hearts">🐾 💛 🐾</span>
+  </div>
+
+</div>
+</body>
+</html>
